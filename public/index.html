@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mój lokalny KRZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">Local KRZ Replica</p>
+          <h1 class="text-3xl font-bold tracking-tight">Wyszukiwanie po lokalnej bazie KRZ</h1>
+          <p class="mt-2 max-w-3xl text-sm text-slate-600">
+            Wyniki pochodzą z lokalnych tabel nazwanych zgodnie z encjami API KRZ, z `postepowanie` jako głównym węzłem danych.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
+          <p class="text-xs text-slate-500">API</p>
+          <code class="text-sm font-semibold text-slate-800">GET /api/search</code>
+        </div>
+      </div>
+
+      <section class="grid gap-6 lg:grid-cols-[2fr,1fr]">
+        <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <form id="search-form" class="grid gap-4 lg:grid-cols-4">
+            <label class="block lg:col-span-2">
+              <span class="mb-1 block text-sm font-medium text-slate-700">Szybkie wyszukiwanie</span>
+              <input
+                id="q"
+                name="q"
+                type="text"
+                placeholder="np. AGRO, 74091805123, ZG1E/GUp-s/72/2022..."
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-slate-700">PESEL</span>
+              <input
+                id="pesel"
+                name="pesel"
+                type="text"
+                placeholder="74091805123"
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <label class="block">
+              <span class="mb-1 block text-sm font-medium text-slate-700">NIP</span>
+              <input
+                id="nip"
+                name="nip"
+                type="text"
+                placeholder="6931418940"
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <label class="block lg:col-span-2">
+              <span class="mb-1 block text-sm font-medium text-slate-700">Nazwa</span>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="nazwa podmiotu / osoba / składnik"
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <label class="block lg:col-span-1">
+              <span class="mb-1 block text-sm font-medium text-slate-700">Sygnatura</span>
+              <input
+                id="signature"
+                name="signature"
+                type="text"
+                placeholder="sygnatura akt"
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <label class="block lg:col-span-1">
+              <span class="mb-1 block text-sm font-medium text-slate-700">Limit</span>
+              <input
+                id="limit"
+                name="limit"
+                type="number"
+                min="1"
+                max="200"
+                value="25"
+                class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </label>
+
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100"
+              >
+                Szukaj
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Statystyki bazy</h2>
+            <button
+              id="refresh-stats"
+              class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              type="button"
+            >
+              Odśwież
+            </button>
+          </div>
+          <div id="stats" class="mt-4 space-y-2 text-sm text-slate-600"></div>
+        </aside>
+      </section>
+
+      <section class="mt-8">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="text-xl font-semibold">Wyniki</h2>
+          <div id="summary" class="text-sm text-slate-500">Brak zapytania</div>
+        </div>
+
+        <div id="loading" class="hidden rounded-2xl bg-white p-4 text-sm text-slate-500 shadow-sm ring-1 ring-slate-200">
+          Pobieranie wyników...
+        </div>
+        <div id="error" class="hidden rounded-2xl bg-red-50 p-4 text-sm text-red-700 shadow-sm ring-1 ring-red-200"></div>
+        <div id="empty" class="rounded-2xl bg-white p-8 text-center text-sm text-slate-500 shadow-sm ring-1 ring-slate-200">
+          Wprowadź kryteria wyszukiwania i uruchom zapytanie.
+        </div>
+        <div id="results" class="hidden space-y-4"></div>
+      </section>
+    </main>
+
+    <template id="result-card-template">
+      <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div class="border-b border-slate-200 px-6 py-4">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <div class="mb-2">
+                <span data-field="sourceTable" class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700"></span>
+              </div>
+              <h3 data-field="title" class="text-lg font-semibold text-slate-900"></h3>
+              <p data-field="subtitle" class="text-sm text-slate-500"></p>
+            </div>
+            <span data-field="status" class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700"></span>
+          </div>
+        </div>
+        <div class="grid gap-4 px-6 py-5 md:grid-cols-2 xl:grid-cols-4">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">Sygnatura</p>
+            <p data-field="sygnaturaAkt" class="mt-1 text-sm font-medium text-slate-900"></p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">PESEL</p>
+            <p data-field="pesel" class="mt-1 text-sm font-medium text-slate-900"></p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">NIP</p>
+            <p data-field="nip" class="mt-1 text-sm font-medium text-slate-900"></p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">Numer / Licencja</p>
+            <p data-field="identifier" class="mt-1 text-sm font-medium text-slate-900"></p>
+          </div>
+        </div>
+        <div class="grid gap-4 border-t border-slate-200 px-6 py-4 md:grid-cols-2">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">Data referencyjna</p>
+            <p data-field="dataRef" class="mt-1 text-sm font-medium text-slate-900"></p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-slate-500">ID lokalne</p>
+            <p data-field="primaryId" class="mt-1 text-sm font-medium text-slate-900 break-all"></p>
+          </div>
+        </div>
+        <details class="border-t border-slate-200 px-6 py-4">
+          <summary class="cursor-pointer text-sm font-medium text-blue-700">Pokaż surowe dane JSON</summary>
+          <pre data-field="details" class="mt-4 overflow-x-auto rounded-2xl bg-slate-950 p-4 text-xs text-slate-100"></pre>
+        </details>
+      </article>
+    </template>
+
+    <script>
+      const form = document.getElementById('search-form');
+      const resultsContainer = document.getElementById('results');
+      const loadingElement = document.getElementById('loading');
+      const errorElement = document.getElementById('error');
+      const emptyElement = document.getElementById('empty');
+      const summaryElement = document.getElementById('summary');
+      const template = document.getElementById('result-card-template');
+      const statsContainer = document.getElementById('stats');
+      const refreshStatsButton = document.getElementById('refresh-stats');
+
+      function toggleState({ loading = false, error = '', empty = false, showResults = false }) {
+        loadingElement.classList.toggle('hidden', !loading);
+        errorElement.classList.toggle('hidden', !error);
+        errorElement.textContent = error;
+        emptyElement.classList.toggle('hidden', !empty);
+        resultsContainer.classList.toggle('hidden', !showResults);
+      }
+
+      function formatIdentifier(record) {
+        return record.numerObwieszczenia || record.numerLicencji || '-';
+      }
+
+      function renderResults(results) {
+        resultsContainer.innerHTML = '';
+
+        for (const record of results) {
+          const fragment = template.content.cloneNode(true);
+          fragment.querySelector('[data-field="sourceTable"]').textContent = record.sourceTable;
+          fragment.querySelector('[data-field="title"]').textContent = record.title || 'Brak tytułu';
+          fragment.querySelector('[data-field="subtitle"]').textContent = record.subtitle || 'Brak podtytułu';
+          fragment.querySelector('[data-field="status"]').textContent = record.status || 'Brak statusu';
+          fragment.querySelector('[data-field="sygnaturaAkt"]').textContent = record.sygnaturaAkt || '-';
+          fragment.querySelector('[data-field="pesel"]').textContent = record.pesel || '-';
+          fragment.querySelector('[data-field="nip"]').textContent = record.nip || '-';
+          fragment.querySelector('[data-field="identifier"]').textContent = formatIdentifier(record);
+          fragment.querySelector('[data-field="dataRef"]').textContent = record.dataRef || '-';
+          fragment.querySelector('[data-field="primaryId"]').textContent = record.primaryId || '-';
+          fragment.querySelector('[data-field="details"]').textContent = JSON.stringify(record.details, null, 2);
+          resultsContainer.appendChild(fragment);
+        }
+      }
+
+      async function loadStats() {
+        try {
+          const response = await fetch('/api/stats');
+          const payload = await response.json();
+          statsContainer.innerHTML = payload.tables
+            .map((item) => `
+              <div class="flex items-center justify-between rounded-2xl bg-slate-50 px-3 py-2">
+                <span class="font-medium text-slate-700">${item.tableName}</span>
+                <span class="text-slate-500">${item.count}</span>
+              </div>
+            `)
+            .join('');
+        } catch (error) {
+          statsContainer.innerHTML = `<div class="rounded-2xl bg-red-50 px-3 py-2 text-red-700">${error.message}</div>`;
+        }
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const params = new URLSearchParams();
+        const formData = new FormData(form);
+
+        for (const [key, value] of formData.entries()) {
+          const trimmed = String(value).trim();
+          if (trimmed) {
+            params.set(key, trimmed);
+          }
+        }
+
+        toggleState({ loading: true });
+        summaryElement.textContent = 'Wysyłanie zapytania...';
+
+        try {
+          const response = await fetch(`/api/search?${params.toString()}`);
+          if (!response.ok) {
+            throw new Error(`Błąd HTTP ${response.status}`);
+          }
+
+          const payload = await response.json();
+          summaryElement.textContent = `Znaleziono rekordów: ${payload.total}`;
+
+          if (!payload.results.length) {
+            toggleState({ empty: true });
+            return;
+          }
+
+          renderResults(payload.results);
+          toggleState({ showResults: true });
+        } catch (error) {
+          summaryElement.textContent = 'Błąd zapytania';
+          toggleState({ error: error.message || 'Nie udało się pobrać danych.' });
+        } finally {
+          loadingElement.classList.add('hidden');
+        }
+      });
+
+      refreshStatsButton.addEventListener('click', loadStats);
+      loadStats();
+    </script>
+  </body>
+</html>

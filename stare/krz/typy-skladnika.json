@@ -1,0 +1,225 @@
+{
+    "nieruchomosc": [
+        {
+            "symbol": "DOM",
+            "id": "3472",
+            "nazwa": "Domy"
+        },
+        {
+            "symbol": "GAR",
+            "id": "3473",
+            "nazwa": "Garaże, miejsca postojowe"
+        },
+        {
+            "symbol": "GRU",
+            "id": "3474",
+            "nazwa": "Grunty"
+        },
+        {
+            "symbol": "INN",
+            "id": "3480",
+            "nazwa": "Inne"
+        },
+        {
+            "symbol": "LOK",
+            "id": "3475",
+            "nazwa": "Lokale użytkowe"
+        },
+        {
+            "symbol": "MAG",
+            "id": "3476",
+            "nazwa": "Magazyny i hale"
+        },
+        {
+            "symbol": "MIE",
+            "id": "3477",
+            "nazwa": "Mieszkania"
+        },
+        {
+            "symbol": "NRU",
+            "id": "3478",
+            "nazwa": "Nieruchomości"
+        },
+        {
+            "symbol": "SMO",
+            "id": "3479",
+            "nazwa": "Statki morskie"
+        }
+    ],
+    "ruchomosc": [
+        {
+            "symbol": "AGD",
+            "id": "3468",
+            "nazwa": "Sprzęt AGD"
+        },
+        {
+            "symbol": "ANT",
+            "id": "3455",
+            "nazwa": "Antyki, sztuka"
+        },
+        {
+            "symbol": "BIZ",
+            "id": "3456",
+            "nazwa": "Biżuteria, zegarki"
+        },
+        {
+            "symbol": "INN",
+            "id": "3464",
+            "nazwa": "Inne"
+        },
+        {
+            "symbol": "KOM",
+            "id": "3469",
+            "nazwa": "Sprzęt komputerowy"
+        },
+        {
+            "symbol": "LOD",
+            "id": "3457",
+            "nazwa": "Łodzie, jachty"
+        },
+        {
+            "symbol": "MAS",
+            "id": "3458",
+            "nazwa": "Maszyny przemysłowe"
+        },
+        {
+            "symbol": "MEB",
+            "id": "3461",
+            "nazwa": "Meble"
+        },
+        {
+            "symbol": "MOT",
+            "id": "3462",
+            "nazwa": "Motocykle, skutery, quady"
+        },
+        {
+            "symbol": "MPR",
+            "id": "3460",
+            "nazwa": "Materiały przemysłowe"
+        },
+        {
+            "symbol": "MRO",
+            "id": "3459",
+            "nazwa": "Maszyny rolnicze"
+        },
+        {
+            "symbol": "ODZ",
+            "id": "3463",
+            "nazwa": "Odzież"
+        },
+        {
+            "symbol": "PRZ",
+            "id": "3465",
+            "nazwa": "Przyczepy, naczepy"
+        },
+        {
+            "symbol": "RTV",
+            "id": "3470",
+            "nazwa": "Sprzęt RTV"
+        },
+        {
+            "symbol": "SCI",
+            "id": "3466",
+            "nazwa": "Samochody ciężarowe"
+        },
+        {
+            "symbol": "SOS",
+            "id": "3467",
+            "nazwa": "Samochody osobowe"
+        },
+        {
+            "symbol": "SUR",
+            "id": "3471",
+            "nazwa": "Surowce"
+        }
+    ],
+    "naleznosc": [
+        {
+            "symbol": "INNE",
+            "id": "3488",
+            "nazwa": "Inne należności"
+        },
+        {
+            "symbol": "NALP",
+            "id": "3487",
+            "nazwa": "Należności publicznoprawne"
+        },
+        {
+            "symbol": "NTDU",
+            "id": "3486",
+            "nazwa": "Należności z tytułu dostaw i usług"
+        }
+    ],
+    "prawaMajatkowe": [
+        {
+            "symbol": "APMPP",
+            "id": "3709",
+            "nazwa": "Autorskie prawo majątkowe i prawo pokrewne"
+        },
+        {
+            "symbol": "IFNPW",
+            "id": "3705",
+            "nazwa": "Prawo z instrumentów finansowych zapisanych na rachunku papierów wartościowych lub innym rachunku - instrumenty finansowe niebędące papierami wartościowymi"
+        },
+        {
+            "symbol": "INNE",
+            "id": "3718",
+            "nazwa": "Inne prawa majątkowe"
+        },
+        {
+            "symbol": "INRPW",
+            "id": "3707",
+            "nazwa": "Prawo z instrumentów niezapisanych na rachunku papierów wartościowych"
+        },
+        {
+            "symbol": "PATEN",
+            "id": "3710",
+            "nazwa": "Patent"
+        },
+        {
+            "symbol": "PAWAR",
+            "id": "3706",
+            "nazwa": "Prawo z instrumentów finansowych zapisanych na rachunku papierów wartościowych lub innym rachunku - papiery wartościowe"
+        },
+        {
+            "symbol": "PONWU",
+            "id": "3711",
+            "nazwa": "Prawo ochronne na wzór użytkowy"
+        },
+        {
+            "symbol": "PPRAC",
+            "id": "3716",
+            "nazwa": "Prawo do projektu racjonalizatorskiego"
+        },
+        {
+            "symbol": "PRTUS",
+            "id": "3715",
+            "nazwa": "Prawo z rejestracji topografii układu scalonego"
+        },
+        {
+            "symbol": "PZRWZ",
+            "id": "3712",
+            "nazwa": "Prawo z rejestracji wzoru zdobniczego"
+        },
+        {
+            "symbol": "PZRZT",
+            "id": "3713",
+            "nazwa": "Prawo z rejestracji znaku towarowego"
+        },
+        {
+            "symbol": "UWZOO",
+            "id": "3717",
+            "nazwa": "Udział w spółce z ograniczoną odpowiedzialnością"
+        },
+        {
+            "symbol": "WEKSE",
+            "id": "3708",
+            "nazwa": "Weksel"
+        },
+        {
+            "symbol": "ZTPZN",
+            "id": "3714",
+            "nazwa": "Prawo do używania znaku towarowego powszechnie znanego niezarejestrowanego"
+        }
+    ]
+}

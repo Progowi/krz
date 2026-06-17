@@ -1,0 +1,218 @@
+return [
+    {
+        "kod": "PU",
+        "kolejnosc": 2,
+        "tytul": "Postępowanie upadłościowe",
+        "kategoriaNaTablicyObwieszczenSet": [
+            {
+                "kod": "U07",
+                "kolejnosc": 7,
+                "tytul": "Syndyk/Zastępca syndyka/Syndyk tymczasowy"
+            },
+            {
+                "kod": "U18",
+                "kolejnosc": 16,
+                "tytul": "Zarządca zagraniczny"
+            },
+            {
+                "kod": "U03",
+                "kolejnosc": 3,
+                "tytul": "Ogłoszenie upadłości/oddalenie wniosku (art. 13 p.u.)"
+            },
+            {
+                "kod": "U11",
+                "kolejnosc": 11,
+                "tytul": "Plan podziału"
+            },
+            {
+                "kod": "U16",
+                "kolejnosc": 15,
+                "tytul": "Nadzorca sądowy w układzie konsumenckim"
+            },
+            {
+                "kod": "U19",
+                "kolejnosc": 19,
+                "tytul": "Sprostowane postanowienia/zarządzenia"
+            },
+            {
+                "kod": "U13",
+                "kolejnosc": 13,
+                "tytul": "Plan spłaty/umorzenie zobowiązań/warunkowe umorzenie zobowiązań"
+            },
+            {
+                "kod": "U09",
+                "kolejnosc": 9,
+                "tytul": "Masa upadłości"
+            },
+            {
+                "kod": "U08",
+                "kolejnosc": 8,
+                "tytul": "Zgromadzenie wierzycieli"
+            },
+            {
+                "kod": "U14",
+                "kolejnosc": 14,
+                "tytul": "Układ konsumencki/Układ w upadłości/Układ we wtórnym postępowaniu upadłościowym"
+            },
+            {
+                "kod": "U10",
+                "kolejnosc": 10,
+                "tytul": "Lista wierzytelności"
+            },
+            {
+                "kod": "U20",
+                "kolejnosc": 20,
+                "tytul": "Łączenie/rozłączenie postępowań upadłościowych"
+            },
+            {
+                "kod": "U12",
+                "kolejnosc": 12,
+                "tytul": "Zakończenie /umorzenie/uchylenie  postępowania upadłościowego"
+            },
+            {
+                "kod": "U06",
+                "kolejnosc": 6,
+                "tytul": "Przygotowana likwidacja"
+            },
+            {
+                "kod": "U01",
+                "kolejnosc": 1,
+                "tytul": "Wniosek o ogłoszenie upadłości złożony przez dłużnika"
+            },
+            {
+                "kod": "U05",
+                "kolejnosc": 5,
+                "tytul": "Uznanie orzeczenia o wszczęciu zagranicznego postępowania upadłościowego"
+            },
+            {
+                "kod": "U15",
+                "kolejnosc": 17,
+                "tytul": "Inne"
+            },
+            {
+                "kod": "U02",
+                "kolejnosc": 2,
+                "tytul": "Zabezpieczenie majątku"
+            },
+            {
+                "kod": "U04",
+                "kolejnosc": 4,
+                "tytul": "Wtórne postępowanie upadłościowe"
+            },
+            {
+                "kod": "U17",
+                "kolejnosc": 18,
+                "tytul": "Uchylone postanowienia/zarządzenia"
+            }
+        ]
+    },
+    {
+        "kod": "ZD",
+        "kolejnosc": 3,
+        "tytul": "Zakaz prowadzenia działalności gospodarczej",
+        "kategoriaNaTablicyObwieszczenSet": [
+            {
+                "kod": "Z03",
+                "kolejnosc": 3,
+                "tytul": "Uchylone postanowienia/zarządzenia"
+            },
+            {
+                "kod": "Z02",
+                "kolejnosc": 2,
+                "tytul": "Inne"
+            },
+            {
+                "kod": "Z19",
+                "kolejnosc": 4,
+                "tytul": "Sprostowane postanowienia/zarządzenia"
+            },
+            {
+                "kod": "Z01",
+                "kolejnosc": 1,
+                "tytul": "Orzeczenie zakazu prowadzenia działalności gospodarczej"
+            }
+        ]
+    },
+    {
+        "kod": "PR",
+        "kolejnosc": 1,
+        "tytul": "Postępowanie restrukturyzacyjne",
+        "kategoriaNaTablicyObwieszczenSet": [
+            {
+                "kod": "R11",
+                "kolejnosc": 0,
+                "tytul": "Dzień układowy"
+            },
+            {
+                "kod": "R12",
+                "kolejnosc": 12,
+                "tytul": "Uchylone postanowienia/zarządzenia"
+            },
+            {
+                "kod": "R07",
+                "kolejnosc": 7,
+                "tytul": "Sprawozdania"
+            },
+            {
+                "kod": "R13",
+                "kolejnosc": 9,
+                "tytul": "Odrębny plan podziału"
+            },
+            {
+                "kod": "R01",
+                "kolejnosc": 1,
+                "tytul": "Wniosek restrukturyzacyjny złożony przez dłużnika"
+            },
+            {
+                "kod": "R03",
+                "kolejnosc": 3,
+                "tytul": "Otwarcie postępowania restrukturyzacyjnego"
+            },
+            {
+                "kod": "R06",
+                "kolejnosc": 6,
+                "tytul": "Zgromadzenie wierzycieli"
+            },
+            {
+                "kod": "R02",
+                "kolejnosc": 2,
+                "tytul": "Zabezpieczenie majątku"
+            },
+            {
+                "kod": "R20",
+                "kolejnosc": 21,
+                "tytul": "Łączenie/rozłączenie postępowań restrukturyzacyjnych"
+            },
+            {
+                "kod": "R08",
+                "kolejnosc": 8,
+                "tytul": "Układ"
+            },
+            {
+                "kod": "R09",
+                "kolejnosc": 10,
+                "tytul": "Zakończenie/umorzenie postępowania restrukturyzacyjnego"
+            },
+            {
+                "kod": "R19",
+                "kolejnosc": 13,
+                "tytul": "Sprostowane postanowienia/zarządzenia"
+            },
+            {
+                "kod": "R10",
+                "kolejnosc": 11,
+                "tytul": "Inne"
+            },
+            {
+                "kod": "R04",
+                "kolejnosc": 4,
+                "tytul": "Nadzorca sądowy/Zarządca/Nadzorca wykonania układu"
+            },
+            {
+                "kod": "R05",
+                "kolejnosc": 5,
+                "tytul": "Spis wierzytelności/Spis wierzytelności spornych"
+            }
+        ]
+    }
+]

@@ -1,0 +1,380 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL_KRZ")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../krz_prisma/generated"
+}
+
+enum kodKategoria {
+  PU // Postępowanie upadłościowe
+  ZD // Zakaz prowadzenia działalności gospodarczej
+  PR // Postępowanie restrukturyzacyjne
+}
+
+enum kodPodkategoria {
+  // --- Podkategorie dla PU (Postępowanie upadłościowe) ---
+  U01 // Wniosek o ogłoszenie upadłości złożony przez dłużnika
+  U02 // Zabezpieczenie majątku
+  U03 // Ogłoszenie upadłości/oddalenie wniosku (art. 13 p.u.)
+  U04 // Wtórne postępowanie upadłościowe
+  U05 // Uznanie orzeczenia o wszczęciu zagranicznego postępowania upadłościowego
+  U06 // Przygotowana likwidacja
+  U07 // Syndyk/Zastępca syndyka/Syndyk tymczasowy
+  U08 // Zgromadzenie wierzycieli
+  U09 // Masa upadłości
+  U10 // Lista wierzytelności
+  U11 // Plan podziału
+  U12 // Zakończenie /umorzenie/uchylenie postępowania upadłościowego
+  U13 // Plan spłaty/umorzenie zobowiązań/warunkowe umorzenie zobowiązań
+  U14 // Układ konsumencki/Układ w upadłości/Układ we wtórnym postępowaniu upadłościowym
+  U15 // Inne
+  U16 // Nadzorca sądowy w układzie konsumenckim
+  U17 // Uchylone postanowienia/zarządzenia
+  U18 // Zarządca zagraniczny
+  U19 // Sprostowane postanowienia/zarządzenia
+  U20 // Łączenie/rozłączenie postępowań upadłościowych
+
+  // --- Podkategorie dla ZD (Zakaz prowadzenia działalności gospodarczej) ---
+  Z01 // Orzeczenie zakazu prowadzenia działalności gospodarczej
+  Z02 // Inne
+  Z03 // Uchylone postanowienia/zarządzenia
+  Z19 // Sprostowane postanowienia/zarządzenia
+
+  // --- Podkategorie dla PR (Postępowanie restrukturyzacyjne) ---
+  R01 // Wniosek restrukturyzacyjny złożony przez dłużnika
+  R02 // Zabezpieczenie majątku
+  R03 // Otwarcie postępowania restrukturyzacyjnego
+  R04 // Nadzorca sądowy/Zarządca/Nadzorca wykonania układu
+  R05 // Spis wierzytelności/Spis wierzytelności spornych
+  R06 // Zgromadzenie wierzycieli
+  R07 // Sprawozdania
+  R08 // Układ
+  R09 // Zakończenie/umorzenie postępowania restrukturyzacyjnego
+  R10 // Inne
+  R11 // Dzień układowy
+  R12 // Uchylone postanowienia/zarządzenia
+  R13 // Odrębny plan podziału
+  R19 // Sprostowane postanowienia/zarządzenia
+  R20 // Łączenie/rozłączenie postępowań restrukturyzacyjnych
+}
+
+model Obwieszczenia {
+  dokumentUuidSpr                    String          @id
+  idZewnetrzny                       String
+  kategoria                          kodKategoria
+  podkategoria                       kodPodkategoria
+  dataObwieszczenia                  String?
+  dataWydaniaPostanowienia           String?
+  numerObwieszczenia                 String?
+  sygnaturaPostepowania              String?
+  sadWydajacyPostanowienie           String?
+  nazwaWydzialu                      String?
+  nazwaPodmiotu                      String?
+  podkategoriaObwieszczenia          String?
+  rodzajSprawy                       String?
+  imie                               String?
+  nazwisko                           String?
+  dataUprawomocnienia                String?
+  dataKoncaZakazuDzialalnosci        String?
+  okresZakazuProwadzeniaDzialalnosci String?
+  url                                String?
+  trescXml                           String?         @db.Text
+}
+
+model KrzDoradca {
+  numerLicencji             Int       @id
+  imie                      String?
+  nazwisko                  String?
+  adresUlica                String?
+  adresNrBudynku            String?
+  adresNrLokalu             String?
+  adresKodPocztowy          String?
+  adresMiejscowosc          String?
+  adresPanstwo              String?
+  adresOpis                 String?
+  adresDoreczElektr         String?
+  adresEmail                String?
+  numeryTelefonow           String[]
+  dataUzyskaniaLicencji     DateTime?
+  numerDecyzji              String?
+  dataDecyzji               DateTime?
+  kwalifikowany             Boolean?
+  dataUzyskaniaKwalifikacji DateTime?
+  zawieszony                Boolean?
+
+  postepowania KrzDoradcaPostepowanie[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model KrzPostepowanie {
+  sygnatura String   @id
+  wToku     Boolean?
+  sad       String?
+
+  doradcy    KrzDoradcaPostepowanie[]
+  skladniki  SkladnikiMasy[]
+  podstawowe PodstawoweDane[]
+}
+
+model SkladnikiMasy {
+  idZewnetrzny String @id
+  sygnatura    String
+
+  postepowanie KrzPostepowanie @relation(fields: [sygnatura], references: [sygnatura], onDelete: Cascade)
+
+  grupaSkladnika           String?
+  nazwaSkladnika           String?
+  typSladnika              String?
+  ilosc                    String?
+  pozostalo                String?
+  szacunkowaWycena         String?
+  waluta                   String?
+  status                   String?
+  podmiot                  String?
+  pokazSygnature           Boolean?
+  idBiznesowy              String?
+  idZewnetrznyPostepowania String?
+  miejscowosc              String?
+
+  @@index([sygnatura, idZewnetrzny])
+}
+
+model KrzDoradcaPostepowanie {
+  numerLicencji Int
+  sygnatura     String
+
+  doradca      KrzDoradca      @relation(fields: [numerLicencji], references: [numerLicencji], onDelete: Cascade)
+  postepowanie KrzPostepowanie @relation(fields: [sygnatura], references: [sygnatura], onDelete: Cascade)
+
+  @@id([numerLicencji, sygnatura])
+  @@index([sygnatura])
+}
+
+//
+// CENTRALNA TABELA SPIĘCIA: (sygnatura, idZewnetrzny)
+//
+model PodstawoweDane {
+  sygnatura    String
+  idZewnetrzny String
+
+  postepowanie KrzPostepowanie @relation(fields: [sygnatura], references: [sygnatura], onDelete: Cascade)
+
+  nazwaSkladnika        String
+  typSkladnika          String?
+  szacunkowaWycena      Float?
+  waluta                String?
+  status                String
+  spisMasy              String
+  ilosc                 String?
+  pozostalo             Float?
+  sumaKwotaUzyskaniaPln Float?
+  iloscZlikwidowana     Float?
+  miejscowosc           String?
+  stanPosredni          String?
+
+  // relacje
+  informacjePrawaMajatkowego         InformacjePrawaMajatkowego?
+  podsumowanieUsuniecia              PodsumowanieUsuniecia?
+  informacjeRuchomosc                InformacjeRuchomosc?
+  informacjeSrodkaPienieznego        InformacjeSrodkaPienieznego?
+  informacjeNieruchomosc             InformacjeNieruchomosc?
+  polozenie                          Polozenie?
+  informacjeNaleznosci               InformacjeNaleznosci?
+  informacjeNaleznosciDanePodstawowe InformacjeNaleznosciDanePodstawowe?
+
+  // 1-N: wiele usunięć
+  usuniecie Usuniecie[]
+
+  // N-N: podmiot może mieć wiele (sygnatura,idZewnetrzny)
+  podmioty PodmiotPowiazanie[]
+
+  @@id([sygnatura, idZewnetrzny])
+  @@index([sygnatura])
+}
+
+model InformacjePrawaMajatkowego {
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  wycenaJednostkowa Float?
+  ilosc             Float
+  jednostka         String
+  wartoscOszacowana Float?
+  waluta            String?
+  dodatkowyOpis     String?
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model Podmiot {
+  id BigInt @id @default(autoincrement())
+
+  imie                 String?
+  nazwisko             String?
+  miejsceZamieszkania  String?
+  pesel                String?
+  nazwa                String?
+  siedziba             String?
+  krs                  String?
+  nip                  String?
+  rodzajIdentyfikatora String?
+  innyIdentyfikator    String?
+
+  powiazania PodmiotPowiazanie[]
+
+  @@index([pesel])
+  @@index([krs])
+  @@index([nip])
+}
+
+model PodmiotPowiazanie {
+  podmiotId    BigInt
+  sygnatura    String
+  idZewnetrzny String
+
+  podmiot    Podmiot        @relation(fields: [podmiotId], references: [id], onDelete: Cascade)
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([podmiotId, sygnatura, idZewnetrzny])
+  @@index([sygnatura, idZewnetrzny])
+}
+
+//
+// USUNIĘCIE: wiele rekordów dla (sygnatura, idZewnetrzny)
+//
+model Usuniecie {
+  id BigInt @id @default(autoincrement())
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  dataUsuniecie      DateTime?
+  przyczynaUsuniecia String?
+  kwotaUzyskana      Float?
+  jednostkaMiary     String?
+  ilosc              Float?
+  waluta             String?
+  cenaJednostkowa    Float?
+
+  @@index([sygnatura, idZewnetrzny])
+}
+
+model PodsumowanieUsuniecia {
+  sumaUzyskanaWPlan            Float?
+  iloscZlikwidowana            Float?
+  iloscUsunietaZinnychPrzyczyn Float?
+  iloscPozostala               Float?
+  jednostka                    String?
+  kwotaZlikwidowana            Float?
+  waluta                       String?
+  kwotaUsunietaZinnychPrzyczyn Float?
+  kwotaPozostala               Float?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model InformacjeRuchomosc {
+  wycenaJednostkowa Float?
+  ilosc             Float?
+  jednostka         String?
+  wartoscOszacowana Float?
+  waluta            String?
+  dodatkowyOpis     String?
+  oznaczenie        String?
+  rokProdukcji      String?
+  numerFabryczny    String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model InformacjeSrodkaPienieznego {
+  opis String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model InformacjeNieruchomosc {
+  tytulPrawny    String
+  wartoscUdzialu String?
+  dodatkowyOpis  String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model Polozenie {
+  kraj        String?
+  kodPocztowy String?
+  miejscowosc String?
+  ulica       String?
+  wojewodztwo String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model InformacjeNaleznosci {
+  opis              String?
+  wartoscOszacowana Float?
+  walutaOszacowana  String?
+  wartoscNominalna  Float?
+  rodzajOdsetek     String?
+  terminZaplaty     String?
+  stawkaOdsetek     String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}
+
+model InformacjeNaleznosciDanePodstawowe {
+  nazwa       String?
+  krs         String?
+  kodPocztowy String?
+  miejscowosc String?
+  imie        String?
+  nazwisko    String?
+  nip         String?
+
+  sygnatura    String
+  idZewnetrzny String
+
+  podstawowe PodstawoweDane @relation(fields: [sygnatura, idZewnetrzny], references: [sygnatura, idZewnetrzny], onDelete: Cascade)
+
+  @@id([sygnatura, idZewnetrzny])
+}

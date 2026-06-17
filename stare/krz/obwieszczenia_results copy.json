@@ -1,0 +1,323 @@
+{
+  "czyPrzekroczono": true,
+  "iloscWBazie": 1001,
+  "iloscPozycjiWyswietlanych": 1000,
+  "grupaKategoriiKategorieObweszczeniaResponse": [
+    {
+      "tytul": "Postępowanie upadłościowe",
+      "kolejnosc": 2,
+      "kategorie": [
+        {
+          "tytul": "Wniosek o ogłoszenie upadłości złożony przez dłużnika",
+          "kolejnosc": 1,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "1d91a142-a6bd-431f-81f0-d4283870a44d",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-23",
+              "numerObwieszczenia": "20260223/00550",
+              "sygnaturaPostepowania": "ZG1E/GU/92/2026",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Zielonej Górze",
+              "nazwaWydzialu": "V Wydział Gospodarczy",
+              "nazwaPodmiotu": "AGRO-MAR SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+              "podkategoriaObwieszczenia": "Obwieszczenie zarządzenia o wpisaniu do repertorium wniosku o ogłoszenie upadłości",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "b8dfd16e-52aa-4878-af3d-915008f22b20"
+            }
+          ]
+        },
+        {
+          "tytul": "Ogłoszenie upadłości/oddalenie wniosku (art. 13 p.u.)",
+          "kolejnosc": 3,
+          "obwieszczenia": [
+
+            {
+              "idZewnetrzny": "a72fd343-7819-4e2c-a97e-ff0347fa5e5b",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-01-26",
+              "dataUprawomocnienia": "2026-02-06",
+              "numerObwieszczenia": "20260223/00498",
+              "sygnaturaPostepowania": "WA1M/GU/420/2025",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy dla m.st.Warszawy w Warszawie",
+              "nazwaWydzialu": "XVIII Wydział Gospodarczy",
+              "nazwaPodmiotu": "MOTO PARTS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+              "podkategoriaObwieszczenia": "Obwieszczenie prawomocnego postanowienia o oddaleniu wniosku o ogłoszenie upadłości na podstawie art. 13 ust. 1 lub 2 PU",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "fe2436c5-132a-4f5d-bb64-797e39cf0da4"
+            },
+            {
+              "idZewnetrzny": "25aa943c-7cf3-4be9-893b-7a2bc851031f",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-01-28",
+              "dataUprawomocnienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00089",
+              "sygnaturaPostepowania": "GD1G/GU/176/2025",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy Gdańsk-Północ w Gdańsku",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "nazwaPodmiotu": "CHITONE Spółka z ograniczoną odpowiedzialnością",
+              "podkategoriaObwieszczenia": "Obwieszczenie prawomocnego postanowienia o oddaleniu wniosku o ogłoszenie upadłości na podstawie art. 13 ust. 1 lub 2 PU",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "391b29cd-a1da-4d09-a4c2-b4d03084400b"
+            }
+          ]
+        },
+        {
+          "tytul": "Plan spłaty/umorzenie zobowiązań/warunkowe umorzenie zobowiązań",
+          "kolejnosc": 13,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "fb976b26-f6b5-40d3-b945-42536bdf3e90",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-19",
+              "numerObwieszczenia": "20260223/00504",
+              "sygnaturaPostepowania": "RZ/Gz-KRZ/1/2026",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Rzeszowie",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "imie": "Witold",
+              "nazwisko": "Zabawski",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "6fda88a6-f652-47ed-92e8-d05e70feb423"
+            },
+            {
+              "idZewnetrzny": "199e22a8-c095-46ea-b517-6d8134959a7f",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-19",
+              "numerObwieszczenia": "20260220/00052",
+              "sygnaturaPostepowania": "TO/Gz-KRZ/84/2025",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Toruniu",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "imie": "MONIKA",
+              "nazwisko": "KRZYŻYŃSKA",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "953fea6d-c849-462d-8e6b-f8e32f91ace2"
+            },
+            {
+              "idZewnetrzny": "5c912767-2bfb-47e7-9b64-390a75d1b704",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00284",
+              "sygnaturaPostepowania": "LE/Gz-KRZ/12/2026",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Legnicy",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "imie": "Ewelina ",
+              "nazwisko": "Dziura",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "7cb2c1f3-7e13-4614-95ed-e8f22b5c48c0"
+            },
+            {
+              "idZewnetrzny": "ba7a4cfa-fd60-4832-b282-5f4e35303396",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260223/00131",
+              "sygnaturaPostepowania": "BY/Gz-KRZ/143/2025",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Bydgoszczy",
+              "nazwaWydzialu": "VIII Wydział Gospodarczy",
+              "imie": "HANNA",
+              "nazwisko": "DUCZMAL",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "ca951e36-b23b-431d-80d3-d0267f04eddd"
+            },
+            {
+              "idZewnetrzny": "5789e478-5634-4cda-8095-0a96b9f945f1",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260223/00098",
+              "sygnaturaPostepowania": "BY/Gz-KRZ/2/2026",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Bydgoszczy",
+              "nazwaWydzialu": "VIII Wydział Gospodarczy",
+              "imie": "SANDRA ",
+              "nazwisko": "DREWNIAK ",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "03154411-c2ce-49ae-958f-48fc3faf2275"
+            }
+          ]
+        },
+        {
+          "tytul": "Plan spłaty/umorzenie zobowiązań/warunkowe umorzenie zobowiązań",
+          "kolejnosc": 13,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "fb976b26-f6b5-40d3-b945-42536bdf3e90",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-19",
+              "numerObwieszczenia": "20260223/00504",
+              "sygnaturaPostepowania": "RZ/Gz-KRZ/1/2026",
+              "sadWydajacyPostanowienie": "Sąd Okręgowy w Rzeszowie",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "imie": "Witold",
+              "nazwisko": "Zabawski",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia sądu II instancji w przedmiocie rozpoznania zażalenia na postanowienie sądu o przedmiocie ustalenia planu spłaty wierzycieli",
+              "rodzajSprawy": "B",
+              "dokumentUuidSpr": "6fda88a6-f652-47ed-92e8-d05e70feb423"
+            }
+          ]
+        },
+        {
+          "tytul": "Przygotowana likwidacja",
+          "kolejnosc": 6,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "4a5f82cb-ce71-405f-9a81-559ba28ceef1",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00367",
+              "sygnaturaPostepowania": "PO1P/GU/2083/2025",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy Poznań-Stare Miasto w Poznaniu",
+              "nazwaWydzialu": "XI Wydział Gospodarczy",
+              "imie": "Paweł",
+              "nazwisko": "Bednarski",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie informacji o złożeniu wniosku o zatwierdzenie warunków sprzedaży w trybie przygotowanej likwidacji",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "0188b967-6631-4ca0-ad9b-53488d527cb4"
+            }
+          ]
+        },
+        {
+          "tytul": "Zgromadzenie wierzycieli",
+          "kolejnosc": 8,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "94e90d11-58e7-45eb-a129-d388a2e55d98",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00835",
+              "sygnaturaPostepowania": "TR1T/GRp-ns/2/2026",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Tarnowie",
+              "nazwaWydzialu": "V Wydział Gospodarczy",
+              "imie": "Agata",
+              "nazwisko": "Murdza",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie informacji o zwołaniu zgromadzenia wierzycieli ",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "127fb208-1b98-4216-b953-60b2ea2b9ba6"
+            }
+          ]
+        },
+        {
+          "tytul": "Masa upadłości",
+          "kolejnosc": 9,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "98b4a943-b06e-434e-ae4e-fa11d37cfe16",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-23",
+              "numerObwieszczenia": "20260223/00477",
+              "sygnaturaPostepowania": "BB1B/GUp-Sędzia-upr/481/2025",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Bielsku-Białej",
+              "nazwaWydzialu": "VI Wydział Gospodarczy",
+              "imie": "Klaudia",
+              "nazwisko": "Juraszek",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia dotyczącego składnika masy upadłości ",
+              "rodzajSprawy": "U",
+              "dokumentUuidSpr": "f0a50ae6-e7a3-4bae-bcf7-761886469c3d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tytul": "Zakaz prowadzenia działalności gospodarczej",
+      "kolejnosc": 3,
+      "kategorie": [
+        {
+          "tytul": "Orzeczenie zakazu prowadzenia działalności gospodarczej",
+          "kolejnosc": 1,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "682df35e-de8e-49fe-a8da-7360066c763d",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2025-11-13",
+              "dataUprawomocnienia": "2026-02-23",
+              "numerObwieszczenia": "20260223/00508",
+              "sygnaturaPostepowania": "KA1K/Gzd/27/2023",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy Katowice Wschód w Katowicach",
+              "nazwaWydzialu": "X Wydział Gospodarczy",
+              "imie": "Agnieszka",
+              "nazwisko": "Hatlapa",
+              "nazwaPodmiotu": "",
+              "podkategoriaObwieszczenia": "Obwieszczenie prawomocnego postanowienia o orzeczeniu zakazu prowadzenia działalności gospodarczej ",
+              "rodzajSprawy": "Z",
+              "dataKoncaZakazuDzialalnosci": "2033-02-22T23:00:00.000+00:00",
+              "okresZakazuProwadzeniaDzialalnosci": "7 (lata)",
+              "dokumentUuidSpr": "d95a81cf-868c-4d34-ab08-98f12437b6eb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tytul": "Postępowanie restrukturyzacyjne",
+      "kolejnosc": 1,
+      "kategorie": [
+        {
+          "tytul": "Wniosek restrukturyzacyjny złożony przez dłużnika",
+          "kolejnosc": 1,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "ecdadaca-0810-4fc4-ab94-c317eab14784",
+              "dataObwieszczenia": "2026-02-23",
+              "dataWydaniaPostanowienia": "2026-02-23",
+              "numerObwieszczenia": "20260223/00407",
+              "sygnaturaPostepowania": "TR1T/GRz/3/2026",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Tarnowie",
+              "nazwaWydzialu": "V Wydział Gospodarczy",
+              "imie": "Dawid",
+              "nazwisko": "Mida",
+              "nazwaPodmiotu": "Dawid Mida Centrum Motoryzacyjne Magnus",
+              "podkategoriaObwieszczenia": "Obwieszczenie zarządzenia o wpisaniu do repertorium wniosku restrukturyzacyjnego",
+              "rodzajSprawy": "R",
+              "dokumentUuidSpr": "f8c2ba75-9c90-45e3-9eba-cb10546ecb0c"
+            },
+            {
+              "idZewnetrzny": "283a921d-3c11-4cfe-b6c5-c1b3e94d1ff7",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00056",
+              "sygnaturaPostepowania": "TO1T/GRz/12/2026",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Toruniu",
+              "nazwaWydzialu": "V Wydział Gospodarczy",
+              "nazwaPodmiotu": "URBAŃSKI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+              "podkategoriaObwieszczenia": "Obwieszczenie zarządzenia o wpisaniu do repertorium wniosku restrukturyzacyjnego",
+              "rodzajSprawy": "R",
+              "dokumentUuidSpr": "e7e5e81d-fb08-4f90-948e-04e392a03049"
+            }
+          ]
+        },
+        {
+          "tytul": "Otwarcie postępowania restrukturyzacyjnego",
+          "kolejnosc": 3,
+          "obwieszczenia": [
+            {
+              "idZewnetrzny": "3bc961fd-185d-4af1-9934-7ee1ba9a6def",
+              "dataObwieszczenia": "2026-02-20",
+              "dataWydaniaPostanowienia": "2026-02-20",
+              "numerObwieszczenia": "20260220/00029",
+              "sygnaturaPostepowania": "TR1T/GR/1/2026",
+              "sadWydajacyPostanowienie": "Sąd Rejonowy w Tarnowie",
+              "nazwaWydzialu": "V Wydział Gospodarczy",
+              "imie": "Marzena",
+              "nazwisko": "Antos",
+              "nazwaPodmiotu": "F.H.U. MARZENA ANTOS ",
+              "podkategoriaObwieszczenia": "Obwieszczenie postanowienia o otwarciu postępowania restrukturyzacyjnego",
+              "rodzajSprawy": "R",
+              "dokumentUuidSpr": "f048545a-e1a2-4279-a5e2-7f54e050ef38"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
